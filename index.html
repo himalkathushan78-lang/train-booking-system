@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RailExpress - Train Ticket Booking</title>
+    <!-- Using Tailwind CSS via CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Smooth transition for fading tabs */
+        .tab-content {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar for table wrapper */
+        .table-wrapper::-webkit-scrollbar {
+            height: 8px;
+        }
+        .table-wrapper::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans flex flex-col min-h-screen">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-white shadow-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <i class="fa-solid fa-train text-blue-600 text-2xl mr-2"></i>
+                    <span class="font-bold text-xl tracking-tight text-gray-800">RailExpress</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-1 items-center">
+                    <button id="nav-home" onclick="switchTab('home')" class="nav-link text-blue-600 border-b-2 border-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</button>
+                    <button id="nav-routings" onclick="switchTab('routings')" class="nav-link text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Routings</button>
+                    <button id="nav-booking" onclick="switchTab('booking')" class="nav-link text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Booking</button>
+                    <button id="nav-about" onclick="switchTab('about')" class="nav-link text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">About Us</button>
+                    <button id="nav-contact" onclick="switchTab('contact')" class="nav-link text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Contact Us</button>
+                    <button id="nav-help" onclick="switchTab('help')" class="nav-link text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Help</button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="flex items-center md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-gray-600 hover:text-gray-900 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col">
+                <button onclick="switchTab('home'); toggleMobileMenu()" class="nav-link-mobile text-blue-600 bg-blue-50 block px-3 py-2 rounded-md text-base font-medium text-left">Home</button>
+                <button onclick="switchTab('routings'); toggleMobileMenu()" class="nav-link-mobile text-gray-600 hover:bg-gray-50 block px-3 py-2 rounded-md text-base font-medium text-left">Routings</button>
+                <button onclick="switchTab('booking'); toggleMobileMenu()" class="nav-link-mobile text-gray-600 hover:bg-gray-50 block px-3 py-2 rounded-md text-base font-medium text-left">Booking</button>
+                <button onclick="switchTab('about'); toggleMobileMenu()" class="nav-link-mobile text-gray-600 hover:bg-gray-50 block px-3 py-2 rounded-md text-base font-medium text-left">About Us</button>
+                <button onclick="switchTab('contact'); toggleMobileMenu()" class="nav-link-mobile text-gray-600 hover:bg-gray-50 block px-3 py-2 rounded-md text-base font-medium text-left">Contact Us</button>
+                <button onclick="switchTab('help'); toggleMobileMenu()" class="nav-link-mobile text-gray-600 hover:bg-gray-50 block px-3 py-2 rounded-md text-base font-medium text-left">Help</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        
+        <!-- ==================== HOME TAB ==================== -->
+        <section id="home" class="tab-content block">
+            <div class="relative bg-white rounded-xl shadow-lg overflow-hidden">
+                <!-- Hero Image placeholder using gradient -->
+                <div class="h-64 sm:h-80 w-full bg-gradient-to-r from-blue-700 to-indigo-800 flex items-center justify-center relative">
+                    <!-- Train Icon Background Pattern -->
+                    <div class="absolute opacity-10">
+                        <i class="fa-solid fa-train-subway text-9xl"></i>
+                    </div>
+                    <div class="text-center z-10 px-4">
+                        <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-4">Your Journey Starts Here</h1>
+                        <p class="text-lg text-blue-100 mb-8 max-w-2xl mx-auto">Fast, reliable, and comfortable train travel. Book your tickets in minutes and enjoy the scenery.</p>
+                        <button onclick="switchTab('booking')" class="bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-bold py-3 px-8 rounded-full shadow-lg transition-transform transform hover:-translate-y-1">
+                            Book a Ticket Now
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Features -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 p-8">
+                    <div class="text-center">
+                        <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-blue-600 text-2xl">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h3 class="font-bold text-xl mb-2">Fast Booking</h3>
+                        <p class="text-gray-600">Reserve your seats in just three simple steps without any hassle.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-green-600 text-2xl">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3 class="font-bold text-xl mb-2">Secure Payments</h3>
+                        <p class="text-gray-600">Your transactions are protected with industry-leading encryption.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-purple-600 text-2xl">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+                        <h3 class="font-bold text-xl mb-2">24/7 Support</h3>
+                        <p class="text-gray-600">Our customer service team is always available to assist you.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ROUTINGS TAB ==================== -->
+        <section id="routings" class="tab-content hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-2">Available Routings</h2>
+            <div class="bg-white shadow-md rounded-lg overflow-hidden">
+                <div class="p-4 border-b bg-gray-50 flex justify-between items-center flex-wrap gap-4">
+                    <p class="text-gray-600">Check our daily train schedules below.</p>
+                    <div class="flex items-center space-x-2">
+                        <input type="text" placeholder="Search route..." class="border rounded px-3 py-1 focus:outline-none focus:border-blue-500">
+                        <button class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700">Search</button>
+                    </div>
+                </div>
+                
+                <div class="table-wrapper overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-100 text-gray-700 uppercase text-sm">
+                                <th class="p-4 border-b">Train Name</th>
+                                <th class="p-4 border-b">From</th>
+                                <th class="p-4 border-b">To</th>
+                                <th class="p-4 border-b">Departure</th>
+                                <th class="p-4 border-b">Arrival</th>
+                                <th class="p-4 border-b">Price (Standard)</th>
+                                <th class="p-4 border-b text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-gray-600">
+                            <tr class="hover:bg-gray-50 border-b">
+                                <td class="p-4 font-semibold text-gray-800">Express 101</td>
+                                <td class="p-4">New York</td>
+                                <td class="p-4">Washington DC</td>
+                                <td class="p-4">08:00 AM</td>
+                                <td class="p-4">11:15 AM</td>
+                                <td class="p-4">$45.00</td>
+                                <td class="p-4 text-center">
+                                    <button onclick="switchTab('booking')" class="text-blue-600 hover:text-blue-800 font-medium">Book</button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 border-b">
+                                <td class="p-4 font-semibold text-gray-800">Coastal Liner</td>
+                                <td class="p-4">San Francisco</td>
+                                <td class="p-4">Los Angeles</td>
+                                <td class="p-4">09:30 AM</td>
+                                <td class="p-4">06:45 PM</td>
+                                <td class="p-4">$65.00</td>
+                                <td class="p-4 text-center">
+                                    <button onclick="switchTab('booking')" class="text-blue-600 hover:text-blue-800 font-medium">Book</button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 border-b">
+                                <td class="p-4 font-semibold text-gray-800">Midnight Sleeper</td>
+                                <td class="p-4">Chicago</td>
+                                <td class="p-4">Denver</td>
+                                <td class="p-4">10:00 PM</td>
+                                <td class="p-4">08:30 AM</td>
+                                <td class="p-4">$120.00</td>
+                                <td class="p-4 text-center">
+                                    <button onclick="switchTab('booking')" class="text-blue-600 hover:text-blue-800 font-medium">Book</button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="p-4 font-semibold text-gray-800">Valley Local</td>
+                                <td class="p-4">Boston</td>
+                                <td class="p-4">New York</td>
+                                <td class="p-4">01:00 PM</td>
+                                <td class="p-4">05:20 PM</td>
+                                <td class="p-4">$35.00</td>
+                                <td class="p-4 text-center">
+                                    <button onclick="switchTab('booking')" class="text-blue-600 hover:text-blue-800 font-medium">Book</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== BOOKING TAB ==================== -->
+        <section id="booking" class="tab-content hidden">
+            <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="bg-blue-600 p-6 text-white text-center">
+                    <h2 class="text-3xl font-bold">Book Your Ticket</h2>
+                    <p class="mt-2 text-blue-100">Fill in the details below to reserve your seat.</p>
+                </div>
+                
+                <form id="bookingForm" class="p-6 sm:p-8" onsubmit="handleBooking(event)">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+                        <!-- From -->
+                        <div>
+                            <label for="from" class="block text-sm font-medium text-gray-700 mb-1">From</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fa-solid fa-location-dot text-gray-400"></i>
+                                </div>
+                                <select id="from" required class="pl-10 w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                    <option value="">Select Departure</option>
+                                    <option value="New York">New York</option>
+                                    <option value="Washington DC">Washington DC</option>
+                                    <option value="Chicago">Chicago</option>
+                                    <option value="San Francisco">San Francisco</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- To -->
+                        <div>
+                            <label for="to" class="block text-sm font-medium text-gray-700 mb-1">To</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fa-solid fa-location-dot text-gray-400"></i>
+                                </div>
+                                <select id="to" required class="pl-10 w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                    <option value="">Select Destination</option>
+                                    <option value="Washington DC">Washington DC</option>
+                                    <option value="New York">New York</option>
+                                    <option value="Denver">Denver</option>
+                                    <option value="Los Angeles">Los Angeles</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+                        <!-- Date -->
+                        <div>
+                            <label for="date" class="block text-sm font-medium text-gray-700 mb-1">Journey Date</label>
+                            <input type="date" id="date" required class="w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        
+                        <!-- Class -->
+                        <div>
+                            <label for="class" class="block text-sm font-medium text-gray-700 mb-1">Class</label>
+                            <select id="class" class="w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option value="economy">Economy</option>
+                                <option value="business">Business / First Class</option>
+                                <option value="sleeper">Sleeper</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Passengers -->
+                    <div class="mb-8">
+                        <label for="passengers" class="block text-sm font-medium text-gray-700 mb-1">Number of Passengers</label>
+                        <input type="number" id="passengers" min="1" max="10" value="1" required class="w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+
+                    <button type="submit" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-300 transition-colors">
+                        Proceed to Payment
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ==================== ABOUT US TAB ==================== -->
+        <section id="about" class="tab-content hidden">
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col md:flex-row">
+                <div class="md:w-1/2 bg-gray-200">
+                    <!-- Geometric pattern as a fallback for an image -->
+                    <div class="w-full h-64 md:h-full bg-indigo-100 relative overflow-hidden flex items-center justify-center">
+                        <i class="fa-solid fa-map-location-dot text-indigo-300" style="font-size: 150px;"></i>
+                    </div>
+                </div>
+                <div class="md:w-1/2 p-8 lg:p-12">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">About RailExpress</h2>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Founded in 2023, RailExpress aims to modernize the way people travel by train. We believe that booking a train ticket should be as simple and enjoyable as the journey itself. 
+                    </p>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Our platform connects thousands of stations across the country, providing real-time schedules, transparent pricing, and secure transactions. Whether you are commuting to work or planning a cross-country adventure, RailExpress is your trusted travel partner.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 border-t pt-6">
+                        <div>
+                            <p class="text-3xl font-bold text-blue-600">500+</p>
+                            <p class="text-sm text-gray-500 uppercase tracking-wide">Routes Covered</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold text-blue-600">1M+</p>
+                            <p class="text-sm text-gray-500 uppercase tracking-wide">Happy Passengers</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CONTACT US TAB ==================== -->
+        <section id="contact" class="tab-content hidden">
+            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-5 gap-8">
+                <!-- Contact Info -->
+                <div class="md:col-span-2 bg-blue-700 text-white p-8 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-bold mb-6">Get in Touch</h3>
+                    <p class="text-blue-100 mb-8">Have a question or need help with a booking? Fill out the form or contact us directly.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <i class="fa-solid fa-location-dot mt-1 text-xl text-blue-300"></i>
+                            <div>
+                                <h4 class="font-semibold">Head Office</h4>
+                                <p class="text-blue-100 text-sm">123 Railway Avenue<br>Tech District, NY 10001</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <i class="fa-solid fa-phone mt-1 text-xl text-blue-300"></i>
+                            <div>
+                                <h4 class="font-semibold">Phone</h4>
+                                <p class="text-blue-100 text-sm">+1 (800) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <i class="fa-solid fa-envelope mt-1 text-xl text-blue-300"></i>
+                            <div>
+                                <h4 class="font-semibold">Email</h4>
+                                <p class="text-blue-100 text-sm">support@railexpress.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="md:col-span-3 bg-white p-8 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Send us a Message</h3>
+                    <form id="contactForm" onsubmit="handleContact(event)">
+                        <div class="mb-4">
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                            <input type="text" id="name" required class="w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div class="mb-4">
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                            <input type="email" id="email" required class="w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div class="mb-6">
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                            <textarea id="message" rows="4" required class="w-full rounded-md border border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-gray-800 text-white font-bold py-3 px-4 rounded-md hover:bg-gray-900 focus:outline-none focus:ring-4 focus:ring-gray-300 transition-colors">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== HELP TAB ==================== -->
+        <section id="help" class="tab-content hidden">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">How can we help you?</h2>
+                    <p class="text-gray-600">Frequently Asked Questions</p>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- FAQ Item 1 -->
+                    <div class="bg-white border border-gray-200 rounded-lg shadow-sm">
+                        <button class="w-full px-6 py-4 text-left font-semibold text-gray-800 flex justify-between items-center focus:outline-none" onclick="toggleFaq('faq1')">
+                            How do I book a ticket?
+                            <i class="fa-solid fa-chevron-down text-gray-500" id="icon-faq1"></i>
+                        </button>
+                        <div id="faq1" class="px-6 pb-4 text-gray-600 hidden">
+                            Navigate to the "Booking" tab, select your departure and destination stations, pick a date, choose your class and passenger count, then click "Proceed to Payment".
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ Item 2 -->
+                    <div class="bg-white border border-gray-200 rounded-lg shadow-sm">
+                        <button class="w-full px-6 py-4 text-left font-semibold text-gray-800 flex justify-between items-center focus:outline-none" onclick="toggleFaq('faq2')">
+                            Can I cancel my ticket?
+                            <i class="fa-solid fa-chevron-down text-gray-500" id="icon-faq2"></i>
+                        </button>
+                        <div id="faq2" class="px-6 pb-4 text-gray-600 hidden">
+                            Yes, tickets can be cancelled up to 24 hours before the departure time. A small cancellation fee may apply depending on the ticket class.
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 3 -->
+                    <div class="bg-white border border-gray-200 rounded-lg shadow-sm">
+                        <button class="w-full px-6 py-4 text-left font-semibold text-gray-800 flex justify-between items-center focus:outline-none" onclick="toggleFaq('faq3')">
+                            Do I need to print my ticket?
+                            <i class="fa-solid fa-chevron-down text-gray-500" id="icon-faq3"></i>
+                        </button>
+                        <div id="faq3" class="px-6 pb-4 text-gray-600 hidden">
+                            No, we support e-tickets. You can simply show the QR code sent to your email on your mobile device to the ticket examiner.
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 4 -->
+                    <div class="bg-white border border-gray-200 rounded-lg shadow-sm">
+                        <button class="w-full px-6 py-4 text-left font-semibold text-gray-800 flex justify-between items-center focus:outline-none" onclick="toggleFaq('faq4')">
+                            What baggage is allowed?
+                            <i class="fa-solid fa-chevron-down text-gray-500" id="icon-faq4"></i>
+                        </button>
+                        <div id="faq4" class="px-6 pb-4 text-gray-600 hidden">
+                            Economy passengers are allowed up to 20kg of checked luggage, while Business/First Class passengers can bring up to 40kg. All passengers can carry one small personal item onboard.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                <span class="font-bold text-xl"><i class="fa-solid fa-train mr-2"></i>RailExpress</span>
+                <p class="text-gray-400 text-sm mt-1">© 2024 RailExpress Booking System. All rights reserved.</p>
+            </div>
+            <div class="flex space-x-4">
+                <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa-brands fa-facebook text-xl"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa-brands fa-twitter text-xl"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa-brands fa-instagram text-xl"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Message Modal (Used instead of alerts) -->
+    <div id="messageModal" class="fixed inset-0 bg-black bg-opacity-60 hidden flex items-center justify-center z-50 px-4">
+        <div class="bg-white rounded-xl shadow-2xl max-w-sm w-full overflow-hidden transform scale-95 transition-transform duration-300" id="modalContent">
+            <div class="p-6 text-center">
+                <div id="modalIcon" class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-green-100 mb-4">
+                    <i class="fa-solid fa-check text-2xl text-green-600"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2" id="modalTitle">Success</h3>
+                <p class="text-gray-600 mb-6" id="modalMessage">Your action was completed successfully.</p>
+                <button onclick="closeModal()" class="w-full bg-blue-600 text-white font-semibold py-2 px-4 rounded hover:bg-blue-700 transition-colors">
+                    OK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- Tab Switching Logic ---
+        function switchTab(tabId) {
+            // Hide all tab contents
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => {
+                tab.classList.add('hidden');
+            });
+
+            // Show target tab
+            document.getElementById(tabId).classList.remove('hidden');
+
+            // Update Desktop Nav styles
+            const desktopLinks = document.querySelectorAll('.nav-link');
+            desktopLinks.forEach(link => {
+                link.classList.remove('text-blue-600', 'border-b-2', 'border-blue-600');
+                link.classList.add('text-gray-600');
+            });
+            const activeDesktopLink = document.getElementById('nav-' + tabId);
+            if(activeDesktopLink) {
+                activeDesktopLink.classList.remove('text-gray-600');
+                activeDesktopLink.classList.add('text-blue-600', 'border-b-2', 'border-blue-600');
+            }
+
+            // Update Mobile Nav styles
+            const mobileLinks = document.querySelectorAll('.nav-link-mobile');
+            mobileLinks.forEach(link => {
+                link.classList.remove('text-blue-600', 'bg-blue-50');
+                link.classList.add('text-gray-600');
+            });
+            // We find the mobile link by checking its onclick attribute string (simple hack for this basic setup)
+            mobileLinks.forEach(link => {
+                if(link.getAttribute('onclick').includes(tabId)) {
+                    link.classList.remove('text-gray-600');
+                    link.classList.add('text-blue-600', 'bg-blue-50');
+                }
+            });
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- Mobile Menu Toggle ---
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+            }
+        }
+
+        // --- FAQ Accordion Logic ---
+        function toggleFaq(faqId) {
+            const content = document.getElementById(faqId);
+            const icon = document.getElementById('icon-' + faqId);
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            } else {
+                content.classList.add('hidden');
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            }
+        }
+
+        // --- Custom Modal Logic ---
+        function showModal(title, message, isSuccess = true) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalMessage').innerText = message;
+            
+            const iconContainer = document.getElementById('modalIcon');
+            if (isSuccess) {
+                iconContainer.className = "mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-green-100 mb-4";
+                iconContainer.innerHTML = '<i class="fa-solid fa-check text-2xl text-green-600"></i>';
+            } else {
+                iconContainer.className = "mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-red-100 mb-4";
+                iconContainer.innerHTML = '<i class="fa-solid fa-xmark text-2xl text-red-600"></i>';
+            }
+
+            const modal = document.getElementById('messageModal');
+            modal.classList.remove('hidden');
+            
+            // Small delay for scale animation
+            setTimeout(() => {
+                document.getElementById('modalContent').classList.remove('scale-95');
+                document.getElementById('modalContent').classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            document.getElementById('modalContent').classList.remove('scale-100');
+            document.getElementById('modalContent').classList.add('scale-95');
+            
+            setTimeout(() => {
+                document.getElementById('messageModal').classList.add('hidden');
+            }, 200);
+        }
+
+        // --- Form Submissions ---
+        function handleBooking(event) {
+            event.preventDefault(); // Prevent page reload
+            
+            const from = document.getElementById('from').value;
+            const to = document.getElementById('to').value;
+            const date = document.getElementById('date').value;
+            
+            if (from === to) {
+                showModal("Error", "Departure and Destination cannot be the same.", false);
+                return;
+            }
+
+            // Simulate booking process
+            showModal("Booking Initiated", `Your ticket from ${from} to ${to} on ${date} is being processed. Redirecting to payment gateway...`);
+            
+            // Clear form
+            document.getElementById('bookingForm').reset();
+        }
+
+        function handleContact(event) {
+            event.preventDefault(); // Prevent page reload
+            
+            const name = document.getElementById('name').value;
+            
+            // Simulate sending message
+            showModal("Message Sent", `Thank you, ${name}. We have received your message and will get back to you shortly.`);
+            
+            // Clear form
+            document.getElementById('contactForm').reset();
+        }
+
+        // Set minimum date for booking to today
+        window.onload = function() {
+            const dateInput = document.getElementById('date');
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.setAttribute('min', today);
+        }
+    </script>
+</body>
+</html>
